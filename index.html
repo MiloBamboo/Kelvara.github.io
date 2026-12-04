@@ -278,8 +278,8 @@ footer { padding-top: 24px; border-top: 1px solid var(--line); color: var(--mute
           </div>
         </div>
         <div>
-          <label class="l" for="who">Your name or handle</label>
-          <input type="text" id="who" placeholder="How I should reach you back">
+          <label class="l" for="who">Your Discord username</label>
+          <input type="text" id="who" placeholder="So I can message you back">
         </div>
       </form>
 
@@ -287,7 +287,7 @@ footer { padding-top: 24px; border-top: 1px solid var(--line); color: var(--mute
         <div class="slip-head"><span class="label">Order slip</span><span class="label" id="slip-id"></span></div>
         <pre id="brief"></pre>
         <div class="actions">
-          <a class="cta" style="margin:0" id="wa" href="#order" target="_blank" rel="noopener" hidden>Send on WhatsApp</a>
+          <button class="cta" style="margin:0" id="send" type="button" hidden>Send order</button>
           <button class="ghost" type="button" id="copy">Copy order</button>
           <span class="copied" id="copied" hidden>Copied</span>
         </div>
@@ -380,23 +380,47 @@ footer { padding-top: 24px; border-top: 1px solid var(--line); color: var(--mute
     } catch (err) { fallback(); }
   });
 
-  /* WhatsApp: put your number here, digits only, with country code and no leading 0 or +.
-     Egypt example: 201234567890. Left empty, the page falls back to Copy order. */
-  var WHATSAPP = "201005502346";
-  var wa = $("wa"), copyBtn = $("copy");
-  function paintWhatsApp() {
-    if (WHATSAPP) wa.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(brief.textContent);
-  }
-  if (WHATSAPP) {
-    wa.hidden = false;
-    $("send-note").textContent = "Send opens WhatsApp with your order already typed. I reply with a quote and a delivery date.";
-    form.addEventListener("input", paintWhatsApp);
-    form.addEventListener("change", paintWhatsApp);
-    Array.prototype.forEach.call(document.querySelectorAll(".pick"), function (b) { b.addEventListener("click", paintWhatsApp); });
-    wa.addEventListener("click", function (e) {
-      if (!$("details").value.trim()) { e.preventDefault(); $("details").focus(); flash("Describe what you want first"); }
+  /* Discord: paste the webhook URL of a private channel here. Each order is posted to it.
+     Left empty, the page falls back to Copy order. */
+  var WEBHOOK = "https://discord.com/api/webhooks/1578331593817329674/7VgUei5YraVLJPpm5aLAWUPCHsUsyY5RZf6lFRUJRrNDoCZ7u7rHNohb2JZL_WiP25qP";
+  var sendBtn = $("send"), copyBtn = $("copy"), note = $("send-note");
+  var COOLDOWN = 60000;
+  function lastSent() { try { return +localStorage.getItem("lastOrder") || 0; } catch (err) { return 0; } }
+  function markSent() { try { localStorage.setItem("lastOrder", String(Date.now())); } catch (err) {} }
+  if (WEBHOOK) {
+    sendBtn.hidden = false;
+    note.textContent = "Send delivers your order straight to me on Discord. I reply with a quote and a delivery date.";
+    sendBtn.addEventListener("click", function () {
+      if (!$("details").value.trim()) { $("details").focus(); flash("Describe what you want first"); return; }
+      if (!$("who").value.trim()) { $("who").focus(); flash("Add your Discord username so I can reply"); return; }
+      if (Date.now() - lastSent() < COOLDOWN) { flash("Please wait a minute before sending another"); return; }
+      sendBtn.disabled = true;
+      sendBtn.textContent = "Sending...";
+      var body = {
+        username: "Kelvara orders",
+        content: "**New order**\n```\n" + brief.textContent.slice(0, 1700) + "\n```",
+        allowed_mentions: { parse: [] }
+      };
+      fetch(WEBHOOK, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+        .then(function (res) {
+          if (!res.ok) throw new Error("status " + res.status);
+          markSent();
+          sendBtn.textContent = "Order sent";
+          note.textContent = "Got it! I will message you on Discord with a quote and a delivery date.";
+          flash("Sent");
+        })
+        .catch(function () {
+          sendBtn.disabled = false;
+          sendBtn.textContent = "Send order";
+          note.textContent = "Could not send. Press Copy order and message it to me on Discord instead.";
+        });
     });
-    paintWhatsApp();
+    form.addEventListener("input", function () {
+      if (sendBtn.disabled && sendBtn.textContent === "Order sent" && Date.now() - lastSent() >= COOLDOWN) {
+        sendBtn.disabled = false;
+        sendBtn.textContent = "Send order";
+      }
+    });
   } else {
     copyBtn.className = "cta";
     copyBtn.style.margin = "0";
