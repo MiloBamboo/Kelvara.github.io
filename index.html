@@ -150,22 +150,21 @@ textarea { min-height: 112px; resize: vertical; }
 .terms li { min-width: 0; }
 .terms b { color: var(--fg); font-weight: 600; }
 footer { padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
   /* colors ease between night and light; controls ease on hover and focus */
-  body, .top, section, footer, .service, .slip, .theme, .pick, .ghost, .cta, input[type=text], textarea, .choices span, .service .meta, .slip-head, .send {
+  body, .top, section, footer, .service, .slip, .theme, .pick, .ghost, .cta, input[type=text], textarea, .choices span, .service .meta, .slip-head, .send, .shot {
     transition: background-color .35s ease, color .35s ease, border-color .35s ease, box-shadow .25s ease, transform .25s ease, filter .25s ease;
   }
-  .service:hover { transform: translateY(-3px); border-color: var(--fg); }
+  .service:hover, .shot:hover { transform: translateY(-3px); border-color: var(--fg); }
   .cta:hover, .pick:hover { transform: translateY(-1px); }
   .cta:active, .pick:active { transform: translateY(0); }
   input[type=text]:focus, textarea:focus { border-color: var(--accent); outline-offset: 0; }
-  /* the opening block rises into place once; everything else is already visible */
   .hero > * { animation: rise .6s cubic-bezier(.2, .7, .2, 1) backwards; }
   .hero > p { animation-delay: .08s; }
   .hero > .cta { animation-delay: .16s; }
   @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
-  /* the logo draws itself, then its pixel pops in */
   .logo { transition: transform .35s cubic-bezier(.3, 1.6, .5, 1); }
   .brand:hover .logo { transform: rotate(-8deg) scale(1.08); }
   .logo .k { transform-box: fill-box; }
@@ -183,16 +182,13 @@ footer { padding-top: 24px; border-top: 1px solid var(--line); color: var(--mute
   .ticker-track { animation: slide 32s linear infinite; }
   .ticker:hover .ticker-track { animation-play-state: paused; }
   @keyframes slide { to { transform: translateX(-50%); } }
-  /* sections fade up as they scroll into view; cards inside follow one after another */
   .js .reveal:not(.in) { opacity: 0; transform: translateY(18px); }
   section.reveal, footer.reveal { transition: background-color .35s ease, color .35s ease, border-color .35s ease, opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
-  .js .reveal.in .service, .js .reveal.in .steps li, .js .reveal.in .terms li { animation: rise .6s cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: calc(var(--i, 0) * 90ms + 150ms); }
-  /* the order slip flashes when its text changes; the chosen service pops */
+  .js .reveal.in .service, .js .reveal.in .shot, .js .reveal.in .steps li, .js .reveal.in .terms li { animation: rise .6s cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: calc(var(--i, 0) * 90ms + 150ms); }
   .tick { animation: tick .6s ease-out; }
   @keyframes tick { from { background: color-mix(in srgb, var(--accent) 16%, transparent); } }
   .choices input:checked + span { animation: choose .3s cubic-bezier(.3, 1.6, .5, 1); }
   @keyframes choose { from { transform: scale(.93); } }
-  /* a thin line at the top follows the scroll, in browsers that support it */
   @supports (animation-timeline: scroll()) {
     .progress { animation: grow linear both; animation-timeline: scroll(root); }
     @keyframes grow { to { transform: scaleX(1); } }
@@ -286,13 +282,13 @@ footer { padding-top: 24px; border-top: 1px solid var(--line); color: var(--mute
     <span class="label">Recent work</span>
     <h2>A few examples</h2>
     <div class="gallery">
-      <button class="shot" type="button" data-full="portfolio/pfp-1.jpg"><img src="portfolio/pfp-1.jpg" alt="Custom Minecraft skin profile picture, brown character" loading="lazy"><figcaption>Profile picture</figcaption></button>
-      <button class="shot" type="button" data-full="portfolio/pfp-2.jpg"><img src="portfolio/pfp-2.jpg" alt="Custom Minecraft skin profile picture, purple character" loading="lazy"><figcaption>Profile picture</figcaption></button>
-      <button class="shot" type="button" data-full="portfolio/pfp-3.jpg"><img src="portfolio/pfp-3.jpg" alt="Profile picture render, side angle" loading="lazy"><figcaption>Profile picture</figcaption></button>
-      <button class="shot" type="button" data-full="portfolio/skin-1.jpg"><img src="portfolio/skin-1.jpg" alt="Custom Minecraft skin, red and white character" loading="lazy"><figcaption>Skin render</figcaption></button>
-      <button class="shot shot-wide" type="button" data-full="portfolio/nature-cave.jpg"><img src="portfolio/nature-cave.jpg" alt="Cherry blossom cave build" loading="lazy"><figcaption>Nature</figcaption></button>
-      <button class="shot shot-wide" type="button" data-full="portfolio/banner-1.jpg"><img src="portfolio/banner-1.jpg" alt="Server banner artwork" loading="lazy"><figcaption>Server banner</figcaption></button>
-      <button class="shot shot-wide" type="button" data-full="portfolio/scenery-1.jpg"><img src="portfolio/scenery-1.jpg" alt="Illustrated scenery artwork" loading="lazy"><figcaption>Illustration</figcaption></button>
+      <button class="shot" type="button" data-full="pfp-1.jpg"><img src="pfp-1.jpg" alt="Custom Minecraft skin profile picture, brown character" loading="lazy"><figcaption>Profile picture</figcaption></button>
+      <button class="shot" type="button" data-full="pfp-2.jpg"><img src="pfp-2.jpg" alt="Custom Minecraft skin profile picture, purple character" loading="lazy"><figcaption>Profile picture</figcaption></button>
+      <button class="shot" type="button" data-full="pfp-3.jpg"><img src="pfp-3.jpg" alt="Profile picture render, side angle" loading="lazy"><figcaption>Profile picture</figcaption></button>
+      <button class="shot" type="button" data-full="skin-1.jpg"><img src="skin-1.jpg" alt="Custom Minecraft skin, red and white character" loading="lazy"><figcaption>Skin render</figcaption></button>
+      <button class="shot shot-wide" type="button" data-full="nature-cave.jpg"><img src="nature-cave.jpg" alt="Cherry blossom cave build" loading="lazy"><figcaption>Nature</figcaption></button>
+      <button class="shot shot-wide" type="button" data-full="banner-1.jpg"><img src="banner-1.jpg" alt="Server banner artwork" loading="lazy"><figcaption>Server banner</figcaption></button>
+      <button class="shot shot-wide" type="button" data-full="scenery-1.jpg"><img src="scenery-1.jpg" alt="Illustrated scenery artwork" loading="lazy"><figcaption>Illustration</figcaption></button>
     </div>
   </section>
 
