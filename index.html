@@ -5,21 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kelvara — Studio</title>
 <script>document.documentElement.classList.add("js");</script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%2311151c'/%3E%3Cg fill='%23fff'%3E%3Crect x='8' y='10' width='5' height='20' rx='2'/%3E%3Cpolygon points='11.5,20 20,10 25.5,10 18,20'/%3E%3Cpolygon points='11.5,20 20,30 25.5,30 18,20'/%3E%3C/g%3E%3Crect x='27' y='10' width='5' height='5' rx='1.5' fill='%23ff8fb8'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%2305070a'/%3E%3Cg fill='%23fff'%3E%3Crect x='8' y='10' width='5' height='20' rx='2'/%3E%3Cpolygon points='11.5,20 20,10 25.5,10 18,20'/%3E%3Cpolygon points='11.5,20 20,30 25.5,30 18,20'/%3E%3C/g%3E%3Crect x='27' y='10' width='5' height='5' rx='1.5' fill='%23ff4fa3'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
 :root {
-  --bg: #11151c;
-  --bg-elevated: #181d26;
-  --surface: rgba(255, 255, 255, 0.07);
-  --surface-strong: rgba(28, 34, 44, 0.86);
-  --fg: #f4f8fc;
-  --muted: #a2aec0;
-  --line: rgba(255, 143, 184, 0.14);
-  --line-bright: rgba(255, 143, 184, 0.36);
-  --accent: #ff8fb8;
-  --accent-glow: rgba(255, 143, 184, 0.42);
-  --accent-fg: #11151c;
+  --bg: #05070a;
+  --bg-elevated: #0a0f16;
+  --surface: rgba(14, 22, 32, 0.65);
+  --surface-strong: rgba(18, 28, 40, 0.88);
+  --fg: #eef6ff;
+  --muted: #7f93a8;
+  --line: rgba(255, 79, 163, 0.10);
+  --line-bright: rgba(255, 79, 163, 0.30);
+  --accent: #ff4fa3;
+  --accent-glow: rgba(255, 79, 163, 0.35);
+  --accent-fg: #05070a;
   --ok: #3ddc97;
   --font-display: "Space Grotesk", system-ui, sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
@@ -27,16 +27,16 @@
 }
 
 :root[data-theme="light"] {
-  --bg: #eef2f7;
+  --bg: #f4f8fc;
   --bg-elevated: #ffffff;
-  --surface: rgba(255, 255, 255, 0.82);
-  --surface-strong: rgba(255, 255, 255, 0.98);
-  --fg: #11151c;
-  --muted: #5a6577;
-  --line: rgba(17, 21, 28, 0.10);
-  --line-bright: rgba(17, 21, 28, 0.24);
-  --accent: #c94a7a;
-  --accent-glow: rgba(201, 74, 122, 0.22);
+  --surface: rgba(255, 255, 255, 0.78);
+  --surface-strong: rgba(255, 255, 255, 0.96);
+  --fg: #08111c;
+  --muted: #52667a;
+  --line: rgba(8, 17, 28, 0.10);
+  --line-bright: rgba(8, 17, 28, 0.22);
+  --accent: #c2186b;
+  --accent-glow: rgba(194, 24, 107, 0.20);
   --accent-fg: #ffffff;
   --ok: #0f9d68;
 }
@@ -59,7 +59,7 @@ body {
   height: 3px;
   width: 0%;
   background: var(--accent);
-  box-shadow: 0 0 14px var(--accent-glow);
+  box-shadow: 0 0 12px var(--accent-glow);
   z-index: 100;
   transition: width 0.1s linear;
 }
@@ -69,9 +69,8 @@ body::before {
   position: fixed;
   inset: -20%;
   background:
-    radial-gradient(720px circle at 12% 8%, rgba(255, 143, 184, 0.24), transparent 60%),
-    radial-gradient(900px circle at 88% 20%, rgba(255, 105, 160, 0.16), transparent 55%),
-    radial-gradient(700px circle at 50% 100%, rgba(255, 143, 184, 0.10), transparent 60%);
+    radial-gradient(700px circle at 12% 8%, rgba(255, 79, 163, 0.14), transparent 60%),
+    radial-gradient(900px circle at 88% 20%, rgba(120, 80, 255, 0.08), transparent 55%);
   pointer-events: none;
   z-index: 0;
   animation: drift 24s ease-in-out infinite alternate;
@@ -80,9 +79,8 @@ body::before {
 
 :root[data-theme="light"] body::before {
   background:
-    radial-gradient(720px circle at 12% 8%, rgba(201, 74, 122, 0.14), transparent 60%),
-    radial-gradient(900px circle at 88% 20%, rgba(255, 105, 160, 0.10), transparent 55%),
-    radial-gradient(700px circle at 50% 100%, rgba(201, 74, 122, 0.06), transparent 60%);
+    radial-gradient(700px circle at 12% 8%, rgba(194, 24, 107, 0.08), transparent 60%),
+    radial-gradient(900px circle at 88% 20%, rgba(120, 80, 255, 0.05), transparent 55%);
 }
 
 @keyframes drift {
@@ -90,9 +88,24 @@ body::before {
   100% { transform: translate3d(-3%, 2%, 0) scale(1.06); }
 }
 
+/* Petals — subtle dual layer */
+#petals-back,
+#petals-front {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  display: block;
+  image-rendering: pixelated;
+}
+
+#petals-back  { z-index: 1; opacity: 0.7; }
+#petals-front { z-index: 3; opacity: 0.55; }
+
 .wrap {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   max-width: 1180px;
   margin: 0 auto;
   padding: 0 24px 90px;
@@ -115,7 +128,6 @@ h1, h2, h3 {
 a { color: var(--accent); }
 ::selection { background: var(--accent); color: var(--accent-fg); }
 
-/* Top bar */
 .top {
   display: flex;
   justify-content: space-between;
@@ -196,11 +208,29 @@ a { color: var(--accent); }
 .theme:hover { border-color: var(--line-bright); transform: translateY(-1px); }
 .theme:active { transform: translateY(0); }
 
-/* Hero */
-.hero { padding: 96px 0 64px; max-width: 760px; }
-.hero h1 { font-size: clamp(2.2rem, 4.8vw, 3.4rem); font-weight: 700; margin-top: 12px; }
-.hero h1 em { font-style: normal; color: var(--accent); text-shadow: 0 0 30px var(--accent-glow); }
-.hero p { margin-top: 18px; color: var(--muted); font-size: 1.08rem; max-width: 50ch; }
+.hero {
+  padding: 96px 0 64px;
+  max-width: 760px;
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 4.8vw, 3.4rem);
+  font-weight: 700;
+  margin-top: 12px;
+}
+
+.hero h1 em {
+  font-style: normal;
+  color: var(--accent);
+  text-shadow: 0 0 30px var(--accent-glow);
+}
+
+.hero p {
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 1.08rem;
+  max-width: 50ch;
+}
 
 .cta-row { display: flex; align-items: center; gap: 14px; margin-top: 30px; flex-wrap: wrap; }
 
@@ -226,7 +256,7 @@ a { color: var(--accent); }
   position: absolute;
   top: 0; left: -120%;
   width: 60%; height: 100%;
-  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.38), transparent);
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.35), transparent);
   transform: skewX(-20deg);
   transition: left 0.6s ease;
 }
@@ -250,11 +280,10 @@ a { color: var(--accent); }
 .ghost:hover { background: var(--fg); color: var(--bg); transform: translateY(-1px); }
 .ghost:active { transform: translateY(0); }
 
-/* Ticker */
 .ticker {
   overflow: hidden;
   border-block: 1px solid var(--line);
-  background: rgba(255,255,255,0.03);
+  background: rgba(255,255,255,0.02);
   transition: background 0.45s ease;
 }
 
@@ -274,11 +303,9 @@ a { color: var(--accent); }
 
 @keyframes slide { to { transform: translateX(-50%); } }
 
-/* Sections */
 section { padding: 68px 0; border-top: 1px solid var(--line); }
 section > h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin: 8px 0 30px; }
 
-/* Reveal */
 .reveal {
   opacity: 0;
   transform: translateY(26px);
@@ -286,7 +313,10 @@ section > h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin: 8px 0 30px; }
               transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.reveal.in { opacity: 1; transform: translateY(0); }
+.reveal.in {
+  opacity: 1;
+  transform: translateY(0);
+}
 
 .js .hero > * {
   opacity: 0;
@@ -308,14 +338,17 @@ section > h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin: 8px 0 30px; }
               transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.reveal.in .stagger > * { opacity: 1; transform: translateY(0); }
+.reveal.in .stagger > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 .reveal.in .stagger > *:nth-child(1) { transition-delay: 0.05s; }
 .reveal.in .stagger > *:nth-child(2) { transition-delay: 0.12s; }
 .reveal.in .stagger > *:nth-child(3) { transition-delay: 0.19s; }
 .reveal.in .stagger > *:nth-child(4) { transition-delay: 0.26s; }
 .reveal.in .stagger > *:nth-child(5) { transition-delay: 0.33s; }
 
-/* Services */
 .services-layout {
   display: grid;
   grid-template-columns: 0.85fr 1.15fr;
@@ -386,7 +419,7 @@ section > h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin: 8px 0 30px; }
 
 .pick {
   align-self: flex-start;
-  background: rgba(255,255,255,0.05);
+  background: rgba(255,255,255,0.04);
   color: var(--fg);
   border: 1px solid var(--line-bright);
   border-radius: 8px;
@@ -399,11 +432,11 @@ section > h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin: 8px 0 30px; }
 :root[data-theme="light"] .pick { background: rgba(0,0,0,0.03); }
 .pick:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); transform: translateY(-1px); }
 
-/* Portfolio */
+/* Portfolio — strict 4x2: tall left, 3 top right, banner span 3 bottom right */
 .gallery {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  grid-auto-rows: 220px;
+  grid-auto-rows: 210px;
   gap: 14px;
 }
 
@@ -416,6 +449,7 @@ section > h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin: 8px 0 30px; }
   cursor: zoom-in;
   padding: 0;
   display: block;
+  min-height: 0;
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
               border-color 0.35s ease,
               box-shadow 0.45s ease;
@@ -427,23 +461,19 @@ section > h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin: 8px 0 30px; }
   box-shadow: 0 14px 36px rgba(0,0,0,0.3);
 }
 
-.shot-wide { grid-column: span 2; }
 .shot-tall { grid-row: span 2; }
+.shot-wide { grid-column: span 3; }
 
 .shot img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .shot:hover img { transform: scale(1.07); }
-
-.shot[data-full*="banner-1.jpg"] img {
-  object-fit: contain;
-  background: var(--bg-elevated);
-}
 
 .shot figcaption {
   position: absolute;
@@ -451,7 +481,7 @@ section > h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin: 8px 0 30px; }
   padding: 10px 14px;
   font: 500 11px/1.2 var(--font-mono);
   color: #fff;
-  background: linear-gradient(to top, rgba(0,0,0,0.78), transparent);
+  background: linear-gradient(to top, rgba(0,0,0,0.75), transparent);
   text-align: left;
 }
 
@@ -496,7 +526,6 @@ section > h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin: 8px 0 30px; }
 
 .lightbox button:hover { background: rgba(255,255,255,0.22); transform: scale(1.08); }
 
-/* Order Desk */
 .order { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 32px; align-items: start; }
 form { display: grid; gap: 18px; }
 fieldset { border: 0; padding: 0; margin: 0; }
@@ -529,13 +558,13 @@ legend, label.l {
 
 .choices input:checked + span {
   border-color: var(--accent);
-  background: rgba(255, 143, 184, 0.12);
+  background: rgba(255, 79, 163, 0.10);
   box-shadow: 0 0 0 1px var(--accent);
   transform: translateY(-1px);
 }
 
 :root[data-theme="light"] .choices input:checked + span {
-  background: rgba(201, 74, 122, 0.10);
+  background: rgba(194, 24, 107, 0.10);
 }
 
 input[type=text], textarea {
@@ -559,7 +588,6 @@ textarea { min-height: 105px; resize: vertical; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .hint { font-size: 0.85rem; color: var(--muted); margin: 6px 0 0; }
 
-/* Slip */
 .slip {
   position: sticky;
   top: 24px;
@@ -572,7 +600,9 @@ textarea { min-height: 105px; resize: vertical; }
   transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
-.slip.flash { box-shadow: 0 0 0 2px var(--accent-glow); }
+.slip.flash {
+  box-shadow: 0 0 0 2px var(--accent-glow);
+}
 
 .slip-head {
   display: flex;
@@ -590,6 +620,7 @@ textarea { min-height: 105px; resize: vertical; }
   overflow-wrap: anywhere;
   font: 400 13px/1.6 var(--font-mono);
   color: var(--fg);
+  transition: color 0.25s ease;
 }
 
 .slip .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; }
@@ -605,7 +636,6 @@ textarea { min-height: 105px; resize: vertical; }
 
 .send strong { color: var(--fg); font-family: var(--font-mono); }
 
-/* Timeline */
 .timeline {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -623,6 +653,7 @@ textarea { min-height: 105px; resize: vertical; }
   border-radius: 14px;
   padding: 20px;
   backdrop-filter: blur(12px);
+  position: relative;
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
               border-color 0.35s ease,
               box-shadow 0.45s ease;
@@ -645,7 +676,6 @@ textarea { min-height: 105px; resize: vertical; }
 .timeline b { display: block; font: 700 1rem/1.2 var(--font-display); margin-bottom: 6px; }
 .timeline span { color: var(--muted); font-size: 0.9rem; }
 
-/* Terms */
 .terms {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -688,6 +718,7 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); color: var(--mute
   .timeline { grid-template-columns: 1fr; }
   .gallery { grid-template-columns: 1fr; }
   .shot-wide { grid-column: span 1; }
+  .shot-tall { grid-row: span 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -701,6 +732,8 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); color: var(--mute
 <body>
 
 <div class="progress" id="progress"></div>
+<canvas id="petals-back" aria-hidden="true"></canvas>
+<canvas id="petals-front" aria-hidden="true"></canvas>
 
 <div class="wrap">
   <header class="top">
@@ -1114,6 +1147,264 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); color: var(--mute
 
   $("slip-id").textContent = new Date().toISOString().slice(0, 10);
   render();
+
+  /* Minecraft cherry-blossom petals — pixel sprite clusters + cursor wind */
+  (function () {
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return;
+
+    var colors = ["#f9a8d4", "#f472b6", "#ec4899", "#fbcfe8", "#db2777"];
+
+    var mouse = { x: -9999, y: -9999, active: false };
+    var RADIUS = 130;
+    var PUSH = 1.35;
+
+    window.addEventListener("pointermove", function (e) {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+      mouse.active = true;
+    }, { passive: true });
+
+    window.addEventListener("pointerleave", function () {
+      mouse.active = false;
+      mouse.x = -9999;
+      mouse.y = -9999;
+    }, { passive: true });
+
+    window.addEventListener("blur", function () {
+      mouse.active = false;
+      mouse.x = -9999;
+      mouse.y = -9999;
+    });
+
+    /* 4 hand-made 4x4 pixel sprites — diagonal, rounded, notched, flying */
+    var SPRITES = [
+      [
+        [0,0,1,2],
+        [0,1,2,1],
+        [1,2,1,0],
+        [2,1,0,0]
+      ],
+      [
+        [0,1,2,0],
+        [1,2,1,2],
+        [1,2,1,1],
+        [0,1,1,0]
+      ],
+      [
+        [0,2,2,0],
+        [1,1,1,2],
+        [1,2,1,1],
+        [0,1,1,0]
+      ],
+      [
+        [0,1,2,0],
+        [1,2,1,0],
+        [0,1,2,1],
+        [0,0,1,2]
+      ]
+    ];
+
+    function makeLayer(canvasId, opts) {
+      var canvas = document.getElementById(canvasId);
+      if (!canvas) return null;
+      var ctx = canvas.getContext("2d");
+      if (!ctx) return null;
+
+      var w, h, dpr, petals = [], raf = null, running = true;
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.imageSmoothingEnabled = false;
+      }
+
+      function makePetal(fromTop) {
+        var px = Math.max(1, Math.round(opts.minSize + Math.random() * (opts.maxSize - opts.minSize)));
+        var base = colors[Math.floor(Math.random() * colors.length)];
+        return {
+          x: Math.floor(Math.random() * w),
+          y: fromTop ? -20 - Math.floor(Math.random() * 90) : Math.floor(Math.random() * h),
+          px: px,
+          sprite: SPRITES[Math.floor(Math.random() * SPRITES.length)],
+          base: base,
+          speedY: (0.22 + Math.random() * 0.55) * opts.speedMul,
+          drift: (Math.random() - 0.5) * 0.4 * opts.speedMul,
+          swayAmp: 0.2 + Math.random() * 0.55,
+          swayFreq: 0.01 + Math.random() * 0.012,
+          phase: Math.random() * Math.PI * 2,
+          rotQ: Math.floor(Math.random() * 4),
+          rotTimer: Math.random() * 60,
+          flipQ: 0,
+          flipTimer: Math.random() * 30,
+          alpha: (opts.minAlpha + Math.random() * (opts.maxAlpha - opts.minAlpha)),
+          pushX: 0,
+          pushY: 0
+        };
+      }
+
+      function seed() {
+        var count = Math.max(opts.minCount, Math.min(opts.maxCount, Math.floor(w / opts.densityDiv)));
+        petals = [];
+        for (var i = 0; i < count; i++) petals.push(makePetal(false));
+      }
+
+      function drawSprite(p) {
+        var rows = p.sprite.length;
+        var cols = p.sprite[0].length;
+        var px = p.px;
+        var ox = -Math.floor(cols * px / 2);
+        var oy = -Math.floor(rows * px / 2);
+
+        ctx.globalAlpha = p.alpha;
+
+        for (var r = 0; r < rows; r++) {
+          for (var c = 0; c < cols; c++) {
+            var v = p.sprite[r][c];
+            if (!v) continue;
+
+            if (v === 1) ctx.fillStyle = p.base;
+            else if (v === 2) ctx.fillStyle = p.base;
+            else ctx.fillStyle = "rgba(255,255,255,0.85)";
+
+            ctx.fillRect(ox + c * px, oy + r * px, px, px);
+
+            if (v === 2) {
+              ctx.fillStyle = "rgba(0,0,0,0.22)";
+              ctx.fillRect(ox + c * px, oy + r * px + px - 1, px, 1);
+            }
+            if (v === 3) {
+              ctx.fillStyle = "rgba(255,255,255,0.9)";
+              ctx.fillRect(ox + c * px, oy + r * px, px, 1);
+            }
+          }
+        }
+      }
+
+      function drawPetal(p) {
+        ctx.save();
+        ctx.translate(Math.round(p.x + p.pushX), Math.round(p.y + p.pushY));
+        ctx.rotate(p.rotQ * Math.PI / 2);
+
+        var flips = [1, 0.66, 0.33, 0.66];
+        ctx.scale(flips[p.flipQ], 1);
+
+        drawSprite(p);
+        ctx.restore();
+      }
+
+      function tick() {
+        if (!running) return;
+        ctx.clearRect(0, 0, w, h);
+
+        for (var i = 0; i < petals.length; i++) {
+          var p = petals[i];
+
+          p.phase += p.swayFreq;
+          p.x += p.drift + Math.sin(p.phase) * p.swayAmp;
+          p.y += p.speedY;
+
+          p.rotTimer += 1;
+          if (p.rotTimer > 26 + (i % 5) * 4) {
+            p.rotTimer = 0;
+            p.rotQ = (p.rotQ + 1) % 4;
+          }
+
+          p.flipTimer += 1;
+          if (p.flipTimer > 12 + (i % 3) * 3) {
+            p.flipTimer = 0;
+            p.flipQ = (p.flipQ + 1) % 4;
+          }
+
+          var tx = 0, ty = 0;
+          if (mouse.active) {
+            var cx = p.x + p.pushX;
+            var cy = p.y + p.pushY;
+            var dx = cx - mouse.x;
+            var dy = cy - mouse.y;
+            var distSq = dx * dx + dy * dy;
+            var r = RADIUS;
+
+            if (distSq < r * r && distSq > 0.01) {
+              var dist = Math.sqrt(distSq);
+              var force = (1 - dist / r) * PUSH;
+              tx = (dx / dist) * force * 14;
+              ty = (dy / dist) * force * 14;
+            }
+          }
+
+          p.pushX += (tx - p.pushX) * 0.12;
+          p.pushY += (ty - p.pushY) * 0.12;
+
+          if (p.y + p.pushY > h + 40) {
+            petals[i] = makePetal(true);
+            petals[i].x = Math.floor(Math.random() * w);
+          } else if (p.x + p.pushX < -60) {
+            p.x = w + 25;
+            p.pushX = 0;
+          } else if (p.x + p.pushX > w + 60) {
+            p.x = -25;
+            p.pushX = 0;
+          }
+
+          drawPetal(p);
+        }
+
+        raf = requestAnimationFrame(tick);
+      }
+
+      function start() {
+        if (running && !raf) raf = requestAnimationFrame(tick);
+      }
+
+      resize();
+      seed();
+      start();
+
+      window.addEventListener("resize", function () {
+        resize();
+        seed();
+      }, { passive: true });
+
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) {
+          running = false;
+          if (raf) { cancelAnimationFrame(raf); raf = null; }
+        } else {
+          running = true;
+          start();
+        }
+      });
+
+      return { canvas: canvas };
+    }
+
+    makeLayer("petals-back", {
+      minCount: 12,
+      maxCount: 18,
+      densityDiv: 72,
+      minSize: 2,
+      maxSize: 4,
+      speedMul: 0.7,
+      minAlpha: 0.35,
+      maxAlpha: 0.65
+    });
+
+    makeLayer("petals-front", {
+      minCount: 6,
+      maxCount: 10,
+      densityDiv: 135,
+      minSize: 1,
+      maxSize: 3,
+      speedMul: 1.05,
+      minAlpha: 0.5,
+      maxAlpha: 0.85
+    });
+  })();
 })();
 </script>
 </body>
