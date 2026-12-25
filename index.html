@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kelvara — Studio</title>
 <script>document.documentElement.classList.add("js");</script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%2305070a'/%3E%3Cg fill='%23fff'%3E%3Crect x='8' y='10' width='5' height='20' rx='2'/%3E%3Cpolygon points='11.5,20 20,10 25.5,10 18,20'/%3E%3Cpolygon points='11.5,20 20,30 25.5,30 18,20'/%3E%3C/g%3E%3Crect x='27' y='10' width='5' height='5' rx='1.5' fill='%23ff4fa3'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="logo.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
 :root {
@@ -146,8 +146,9 @@ a { color: var(--accent); }
 }
 
 .logo {
-  width: 38px;
-  height: 38px;
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
   filter: drop-shadow(0 0 10px var(--accent-glow));
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
 }
@@ -156,10 +157,6 @@ a { color: var(--accent); }
   transform: rotate(-8deg) scale(1.08);
   filter: drop-shadow(0 0 18px var(--accent-glow));
 }
-
-.logo .box { fill: none; stroke: currentColor; stroke-width: 2; }
-.logo .k { fill: currentColor; }
-.logo .px { fill: var(--accent); }
 
 .tools { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 
@@ -432,7 +429,6 @@ section > h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin: 8px 0 30px; }
 :root[data-theme="light"] .pick { background: rgba(0,0,0,0.03); }
 .pick:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); transform: translateY(-1px); }
 
-/* Portfolio — strict 4x2: tall left, 3 top right, banner span 3 bottom right */
 .gallery {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -738,13 +734,7 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); color: var(--mute
 <div class="wrap">
   <header class="top">
     <span class="brand">
-      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
-        <rect class="box" x="1" y="1" width="38" height="38" rx="9"/>
-        <rect class="k k1" x="8" y="10" width="5" height="20" rx="2"/>
-        <polygon class="k k2" points="11.5,20 20,10 25.5,10 18,20"/>
-        <polygon class="k k3" points="11.5,20 20,30 25.5,30 18,20"/>
-        <rect class="px" x="27" y="10" width="5" height="5" rx="1.5"/>
-      </svg>
+      <img class="logo" src="logo.png" alt="Kelvara">
       Kelvara
     </span>
     <div class="tools">
@@ -1177,32 +1167,11 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); color: var(--mute
       mouse.y = -9999;
     });
 
-    /* 4 hand-made 4x4 pixel sprites — diagonal, rounded, notched, flying */
     var SPRITES = [
-      [
-        [0,0,1,2],
-        [0,1,2,1],
-        [1,2,1,0],
-        [2,1,0,0]
-      ],
-      [
-        [0,1,2,0],
-        [1,2,1,2],
-        [1,2,1,1],
-        [0,1,1,0]
-      ],
-      [
-        [0,2,2,0],
-        [1,1,1,2],
-        [1,2,1,1],
-        [0,1,1,0]
-      ],
-      [
-        [0,1,2,0],
-        [1,2,1,0],
-        [0,1,2,1],
-        [0,0,1,2]
-      ]
+      [[0,0,1,2],[0,1,2,1],[1,2,1,0],[2,1,0,0]],
+      [[0,1,2,0],[1,2,1,2],[1,2,1,1],[0,1,1,0]],
+      [[0,2,2,0],[1,1,1,2],[1,2,1,1],[0,1,1,0]],
+      [[0,1,2,0],[1,2,1,0],[0,1,2,1],[0,0,1,2]]
     ];
 
     function makeLayer(canvasId, opts) {
@@ -1267,8 +1236,7 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); color: var(--mute
             var v = p.sprite[r][c];
             if (!v) continue;
 
-            if (v === 1) ctx.fillStyle = p.base;
-            else if (v === 2) ctx.fillStyle = p.base;
+            if (v === 1 || v === 2) ctx.fillStyle = p.base;
             else ctx.fillStyle = "rgba(255,255,255,0.85)";
 
             ctx.fillRect(ox + c * px, oy + r * px, px, px);
