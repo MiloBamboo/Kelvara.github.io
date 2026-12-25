@@ -9,17 +9,17 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
 :root {
-  --bg: #05070a;
-  --bg-elevated: #0a0f16;
-  --surface: rgba(14, 22, 32, 0.65);
-  --surface-strong: rgba(18, 28, 40, 0.88);
-  --fg: #eef6ff;
-  --muted: #7f93a8;
-  --line: rgba(255, 79, 163, 0.10);
-  --line-bright: rgba(255, 79, 163, 0.30);
-  --accent: #ff4fa3;
-  --accent-glow: rgba(255, 79, 163, 0.35);
-  --accent-fg: #05070a;
+  --bg: #11151c;
+  --bg-elevated: #181d26;
+  --surface: rgba(255, 255, 255, 0.07);
+  --surface-strong: rgba(28, 34, 44, 0.86);
+  --fg: #f4f8fc;
+  --muted: #a2b3c5;
+  --line: rgba(142, 202, 230, 0.16);
+  --line-bright: rgba(142, 202, 230, 0.38);
+  --accent: #8ecae6;
+  --accent-glow: rgba(142, 202, 230, 0.42);
+  --accent-fg: #11151c;
   --ok: #3ddc97;
   --font-display: "Space Grotesk", system-ui, sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
@@ -27,16 +27,16 @@
 }
 
 :root[data-theme="light"] {
-  --bg: #f4f8fc;
+  --bg: #eef5fa;
   --bg-elevated: #ffffff;
-  --surface: rgba(255, 255, 255, 0.78);
-  --surface-strong: rgba(255, 255, 255, 0.96);
-  --fg: #08111c;
-  --muted: #52667a;
-  --line: rgba(8, 17, 28, 0.10);
-  --line-bright: rgba(8, 17, 28, 0.22);
-  --accent: #c2186b;
-  --accent-glow: rgba(194, 24, 107, 0.20);
+  --surface: rgba(255, 255, 255, 0.82);
+  --surface-strong: rgba(255, 255, 255, 0.98);
+  --fg: #11151c;
+  --muted: #54687c;
+  --line: rgba(17, 21, 28, 0.10);
+  --line-bright: rgba(47, 127, 168, 0.28);
+  --accent: #2f7fa8;
+  --accent-glow: rgba(47, 127, 168, 0.22);
   --accent-fg: #ffffff;
   --ok: #0f9d68;
 }
@@ -59,7 +59,7 @@ body {
   height: 3px;
   width: 0%;
   background: var(--accent);
-  box-shadow: 0 0 12px var(--accent-glow);
+  box-shadow: 0 0 14px var(--accent-glow);
   z-index: 100;
   transition: width 0.1s linear;
 }
@@ -69,8 +69,9 @@ body::before {
   position: fixed;
   inset: -20%;
   background:
-    radial-gradient(700px circle at 12% 8%, rgba(255, 79, 163, 0.14), transparent 60%),
-    radial-gradient(900px circle at 88% 20%, rgba(120, 80, 255, 0.08), transparent 55%);
+    radial-gradient(720px circle at 12% 8%, rgba(142, 202, 230, 0.22), transparent 60%),
+    radial-gradient(900px circle at 88% 20%, rgba(189, 224, 254, 0.14), transparent 55%),
+    radial-gradient(700px circle at 50% 100%, rgba(95, 168, 211, 0.10), transparent 60%);
   pointer-events: none;
   z-index: 0;
   animation: drift 24s ease-in-out infinite alternate;
@@ -79,8 +80,9 @@ body::before {
 
 :root[data-theme="light"] body::before {
   background:
-    radial-gradient(700px circle at 12% 8%, rgba(194, 24, 107, 0.08), transparent 60%),
-    radial-gradient(900px circle at 88% 20%, rgba(120, 80, 255, 0.05), transparent 55%);
+    radial-gradient(720px circle at 12% 8%, rgba(47, 127, 168, 0.12), transparent 60%),
+    radial-gradient(900px circle at 88% 20%, rgba(142, 202, 230, 0.10), transparent 55%),
+    radial-gradient(700px circle at 50% 100%, rgba(47, 127, 168, 0.06), transparent 60%);
 }
 
 @keyframes drift {
@@ -88,7 +90,6 @@ body::before {
   100% { transform: translate3d(-3%, 2%, 0) scale(1.06); }
 }
 
-/* Petals — subtle dual layer */
 #petals-back,
 #petals-front {
   position: fixed;
@@ -99,7 +100,6 @@ body::before {
   display: block;
   image-rendering: pixelated;
 }
-
 #petals-back  { z-index: 1; opacity: 0.7; }
 #petals-front { z-index: 3; opacity: 0.55; }
 
@@ -146,8 +146,8 @@ a { color: var(--accent); }
 }
 
 .logo {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   object-fit: contain;
   filter: drop-shadow(0 0 10px var(--accent-glow));
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
@@ -205,29 +205,10 @@ a { color: var(--accent); }
 .theme:hover { border-color: var(--line-bright); transform: translateY(-1px); }
 .theme:active { transform: translateY(0); }
 
-.hero {
-  padding: 96px 0 64px;
-  max-width: 760px;
-}
-
-.hero h1 {
-  font-size: clamp(2.2rem, 4.8vw, 3.4rem);
-  font-weight: 700;
-  margin-top: 12px;
-}
-
-.hero h1 em {
-  font-style: normal;
-  color: var(--accent);
-  text-shadow: 0 0 30px var(--accent-glow);
-}
-
-.hero p {
-  margin-top: 18px;
-  color: var(--muted);
-  font-size: 1.08rem;
-  max-width: 50ch;
-}
+.hero { padding: 96px 0 64px; max-width: 760px; }
+.hero h1 { font-size: clamp(2.2rem, 4.8vw, 3.4rem); font-weight: 700; margin-top: 12px; }
+.hero h1 em { font-style: normal; color: var(--accent); text-shadow: 0 0 30px var(--accent-glow); }
+.hero p { margin-top: 18px; color: var(--muted); font-size: 1.08rem; max-width: 50ch; }
 
 .cta-row { display: flex; align-items: center; gap: 14px; margin-top: 30px; flex-wrap: wrap; }
 
@@ -236,7 +217,8 @@ a { color: var(--accent); }
   overflow: hidden;
   display: inline-flex;
   align-items: center;
-  background: var(--accent);
+  gap: 10px;
+  background: linear-gradient(135deg, #bde0fe 0%, #8ecae6 55%, #5fa8d3 100%);
   color: var(--accent-fg);
   font: 600 15px/1 var(--font-body);
   padding: 15px 22px;
@@ -253,7 +235,7 @@ a { color: var(--accent); }
   position: absolute;
   top: 0; left: -120%;
   width: 60%; height: 100%;
-  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.35), transparent);
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.38), transparent);
   transform: skewX(-20deg);
   transition: left 0.6s ease;
 }
@@ -280,7 +262,7 @@ a { color: var(--accent); }
 .ticker {
   overflow: hidden;
   border-block: 1px solid var(--line);
-  background: rgba(255,255,255,0.02);
+  background: rgba(255,255,255,0.03);
   transition: background 0.45s ease;
 }
 
@@ -310,10 +292,7 @@ section > h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin: 8px 0 30px; }
               transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.reveal.in {
-  opacity: 1;
-  transform: translateY(0);
-}
+.reveal.in { opacity: 1; transform: translateY(0); }
 
 .js .hero > * {
   opacity: 0;
@@ -335,11 +314,7 @@ section > h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin: 8px 0 30px; }
               transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.reveal.in .stagger > * {
-  opacity: 1;
-  transform: translateY(0);
-}
-
+.reveal.in .stagger > * { opacity: 1; transform: translateY(0); }
 .reveal.in .stagger > *:nth-child(1) { transition-delay: 0.05s; }
 .reveal.in .stagger > *:nth-child(2) { transition-delay: 0.12s; }
 .reveal.in .stagger > *:nth-child(3) { transition-delay: 0.19s; }
@@ -416,7 +391,7 @@ section > h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin: 8px 0 30px; }
 
 .pick {
   align-self: flex-start;
-  background: rgba(255,255,255,0.04);
+  background: rgba(255,255,255,0.05);
   color: var(--fg);
   border: 1px solid var(--line-bright);
   border-radius: 8px;
@@ -477,7 +452,7 @@ section > h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin: 8px 0 30px; }
   padding: 10px 14px;
   font: 500 11px/1.2 var(--font-mono);
   color: #fff;
-  background: linear-gradient(to top, rgba(0,0,0,0.75), transparent);
+  background: linear-gradient(to top, rgba(0,0,0,0.78), transparent);
   text-align: left;
 }
 
@@ -554,13 +529,13 @@ legend, label.l {
 
 .choices input:checked + span {
   border-color: var(--accent);
-  background: rgba(255, 79, 163, 0.10);
+  background: rgba(142, 202, 230, 0.14);
   box-shadow: 0 0 0 1px var(--accent);
   transform: translateY(-1px);
 }
 
 :root[data-theme="light"] .choices input:checked + span {
-  background: rgba(194, 24, 107, 0.10);
+  background: rgba(47, 127, 168, 0.10);
 }
 
 input[type=text], textarea {
@@ -596,9 +571,7 @@ textarea { min-height: 105px; resize: vertical; }
   transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
-.slip.flash {
-  box-shadow: 0 0 0 2px var(--accent-glow);
-}
+.slip.flash { box-shadow: 0 0 0 2px var(--accent-glow); }
 
 .slip-head {
   display: flex;
@@ -1138,12 +1111,12 @@ footer { padding-top: 32px; border-top: 1px solid var(--line); color: var(--mute
   $("slip-id").textContent = new Date().toISOString().slice(0, 10);
   render();
 
-  /* Minecraft cherry-blossom petals — pixel sprite clusters + cursor wind */
+  /* Minecraft cherry-blossom petals — BABY BLUE palette + cursor wind */
   (function () {
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) return;
 
-    var colors = ["#f9a8d4", "#f472b6", "#ec4899", "#fbcfe8", "#db2777"];
+    var colors = ["#e0f2fe", "#bde0fe", "#8ecae6", "#5fa8d3", "#3a86b8"];
 
     var mouse = { x: -9999, y: -9999, active: false };
     var RADIUS = 130;
